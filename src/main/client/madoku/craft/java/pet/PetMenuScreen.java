@@ -5,7 +5,7 @@ import madoku.craft.java.core.menu.MenuSoundManager;
 import madoku.craft.java.pet.PetPayloadAPIManager.UpgradePetPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -39,7 +39,9 @@ public final class PetMenuScreen extends AbstractContainerScreen<PetMenu> {
 	private static final float HEADER_TEXT_SCALE = 0.8F;
 
 	public PetMenuScreen(PetMenu menu, Inventory inventory, Component title) {
-		super(menu, inventory, title, PANEL_WIDTH, PANEL_HEIGHT);
+		super(menu, inventory, title);
+		this.imageWidth = PANEL_WIDTH;
+		this.imageHeight = PANEL_HEIGHT;
 	}
 
 	@Override
@@ -53,8 +55,7 @@ public final class PetMenuScreen extends AbstractContainerScreen<PetMenu> {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
+	protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
 		graphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_TEXTURE, leftPos, topPos, 0.0F, 0.0F, 256, 256, 256, 256);
 
 		for (int index = 0; index < PetEntitiesAPIManager.SLOT_COUNT; index++) {
@@ -103,7 +104,7 @@ public final class PetMenuScreen extends AbstractContainerScreen<PetMenu> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
 		// The background art supplies the inventory layout; only the custom headings are shown.
 	}
 
@@ -128,15 +129,15 @@ public final class PetMenuScreen extends AbstractContainerScreen<PetMenu> {
 		return super.mouseClicked(event, doubleClick);
 	}
 
-	private void blitSlotIcon(GuiGraphicsExtractor graphics, Identifier texture, int x, int y) {
+	private void blitSlotIcon(GuiGraphics graphics, Identifier texture, int x, int y) {
 		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos + x, topPos + y, 0.0F, 0.0F, 16, 16, 16, 16);
 	}
 
-	private void blitPetSlotIcon(GuiGraphicsExtractor graphics, int x, int y) {
+	private void blitPetSlotIcon(GuiGraphics graphics, int x, int y) {
 		blitSlotIcon(graphics, PET_SLOT_TEXTURE, x, y);
 	}
 
-	private void drawUpgradeRequirements(GuiGraphicsExtractor graphics, PetMenu.UpgradeRequirements requirements) {
+	private void drawUpgradeRequirements(GuiGraphics graphics, PetMenu.UpgradeRequirements requirements) {
 		int petX = 69;
 		int bottleX = 95;
 		int essenceX = 121;
@@ -153,13 +154,13 @@ public final class PetMenuScreen extends AbstractContainerScreen<PetMenu> {
 	}
 
 	private void drawRequirement(
-		GuiGraphicsExtractor graphics,
+		GuiGraphics graphics,
 		ItemStack requiredItem,
 		PetMenu.IngredientRequirement requirement,
 		int slotX,
 		int slotY
 	) {
-		graphics.item(requiredItem, leftPos + slotX, topPos + slotY);
+		graphics.renderItem(requiredItem, leftPos + slotX, topPos + slotY);
 		String text = requirement.displayText();
 		float scale = Math.min(0.7F, 14.0F / Math.max(1, this.font.width(text)));
 		float textWidth = this.font.width(text) * scale;
@@ -169,11 +170,11 @@ public final class PetMenuScreen extends AbstractContainerScreen<PetMenu> {
 		int color = requirement.isMet() ? 0xFF55FF55 : 0xFFFF5555;
 		graphics.pose().pushMatrix();
 		graphics.pose().scale(scale, scale);
-		graphics.text(this.font, text, Math.round(x / scale), Math.round(y / scale), color, true);
+		graphics.drawString(this.font, text, Math.round(x / scale), Math.round(y / scale), color, true);
 		graphics.pose().popMatrix();
 	}
 
-	private void drawTextCenteredInButton(GuiGraphicsExtractor graphics, String text) {
+	private void drawTextCenteredInButton(GuiGraphics graphics, String text) {
 		float scale = HEADER_TEXT_SCALE;
 		float textWidth = this.font.width(text) * scale;
 		float textHeight = this.font.lineHeight * scale;
@@ -181,16 +182,16 @@ public final class PetMenuScreen extends AbstractContainerScreen<PetMenu> {
 		int y = Math.round(topPos + UPGRADE_BUTTON_Y + UPGRADE_BUTTON_HEIGHT / 2.0F - textHeight / 2.0F) + 1;
 		graphics.pose().pushMatrix();
 		graphics.pose().scale(scale, scale);
-		graphics.text(this.font, text, Math.round(x / scale), Math.round(y / scale), HEADER_TEXT_COLOR, false);
+		graphics.drawString(this.font, text, Math.round(x / scale), Math.round(y / scale), HEADER_TEXT_COLOR, false);
 		graphics.pose().popMatrix();
 	}
 
-	private void drawCenteredText(GuiGraphicsExtractor graphics, String text, int centerX, int y) {
+	private void drawCenteredText(GuiGraphics graphics, String text, int centerX, int y) {
 		int textWidth = Math.round(this.font.width(text) * HEADER_TEXT_SCALE);
 		int x = leftPos + centerX - textWidth / 2;
 		graphics.pose().pushMatrix();
 		graphics.pose().scale(HEADER_TEXT_SCALE, HEADER_TEXT_SCALE);
-		graphics.text(this.font, text, Math.round(x / HEADER_TEXT_SCALE), Math.round((topPos + y) / HEADER_TEXT_SCALE), HEADER_TEXT_COLOR, false);
+		graphics.drawString(this.font, text, Math.round(x / HEADER_TEXT_SCALE), Math.round((topPos + y) / HEADER_TEXT_SCALE), HEADER_TEXT_COLOR, false);
 		graphics.pose().popMatrix();
 	}
 

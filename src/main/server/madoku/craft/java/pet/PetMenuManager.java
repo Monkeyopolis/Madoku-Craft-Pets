@@ -27,9 +27,9 @@ public final class PetMenuManager {
 
 	public static void initialize() {
 		if (initialized) return;
-		PayloadTypeRegistry.clientboundPlay().register(PetInventoryPayload.TYPE, PetInventoryPayload.CODEC);
-		PayloadTypeRegistry.serverboundPlay().register(OpenPetMenuPayload.TYPE, OpenPetMenuPayload.CODEC);
-		PayloadTypeRegistry.serverboundPlay().register(UpgradePetPayload.TYPE, UpgradePetPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(PetInventoryPayload.TYPE, PetInventoryPayload.CODEC);
+		PayloadTypeRegistry.playC2S().register(OpenPetMenuPayload.TYPE, OpenPetMenuPayload.CODEC);
+		PayloadTypeRegistry.playC2S().register(UpgradePetPayload.TYPE, UpgradePetPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(OpenPetMenuPayload.TYPE, (payload, context) ->
 			context.player().openMenu(new SimpleMenuProvider(
 				(containerId, inventory, player) -> new PetMenu(containerId, inventory),

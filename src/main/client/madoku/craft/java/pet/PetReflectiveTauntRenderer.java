@@ -1,6 +1,6 @@
 package madoku.craft.java.pet;
 
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.gizmos.GizmoStyle;
@@ -25,7 +25,7 @@ final class PetReflectiveTauntRenderer {
 	}
 
 	static void initialize() {
-		LevelRenderEvents.BEFORE_GIZMOS.register(context -> render());
+		WorldRenderEvents.BEFORE_DEBUG_RENDER.register(context -> render());
 	}
 
 	static void accept(PetPayloadAPIManager.ReflectiveTauntVisualPayload payload) {
@@ -60,7 +60,7 @@ final class PetReflectiveTauntRenderer {
 
 		long now = level.getGameTime();
 		float partialTick = client.getDeltaTracker().getGameTimeDeltaPartialTick(true);
-		Gizmos.TemporaryCollection collection = client.levelRenderer.collectPerFrameRenderThreadGizmos();
+		Gizmos.TemporaryCollection collection = client.levelRenderer.collectPerFrameGizmos();
 		try {
 			Iterator<Map.Entry<UUID, VisualState>> iterator = ACTIVE.entrySet().iterator();
 			while (iterator.hasNext()) {

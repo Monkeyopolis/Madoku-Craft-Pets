@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(Inventory.class)
 public abstract class PetInventoryStackLimitMixin {
 	@Redirect(
-		method = "placeItemBackInInventory(Lnet/minecraft/world/item/ItemStack;ZLnet/minecraft/util/Prediction;)V",
+		method = "placeItemBackInInventory(Lnet/minecraft/world/item/ItemStack;Z)V",
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getMaxStackSize()I")
 	)
 	private int madokuCraft$useStorageEfficiencyLimit(ItemStack stack) {

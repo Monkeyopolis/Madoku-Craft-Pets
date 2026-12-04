@@ -9,7 +9,6 @@ import madoku.craft.java.pet.PetHagAPIManager;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -132,7 +131,7 @@ public abstract class PetInventoryMixin implements PetHolder {
 				madokuCraft$restoreRarity(stack, input.getStringOr(madokuCraft$slotRarityKey(slot), ""));
 				PetHagAPIManager.applyLore(stack);
 			}
-			player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
+			player.getInventory().placeItemBackInInventory(stack);
 		}
 	}
 

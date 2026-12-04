@@ -818,7 +818,7 @@ public final class PetAbilitiesManager {
 		if (entity == null || amount <= 0.0F) {
 			return amount;
 		}
-		if (!entity.entityTags().contains(MOB_SCAN_VULNERABILITY_TAG)) {
+		if (!entity.getTags().contains(MOB_SCAN_VULNERABILITY_TAG)) {
 			clearMobScanVulnerability(entity);
 			return amount;
 		}
@@ -866,7 +866,7 @@ public final class PetAbilitiesManager {
 		if (entity == null) return 0.0F;
 
 		float vulnerability = 0.0F;
-		if (entity.entityTags().contains(MOB_SCAN_VULNERABILITY_TAG)) {
+		if (entity.getTags().contains(MOB_SCAN_VULNERABILITY_TAG)) {
 			Float mobScanVulnerability = resolveMobScanVulnerability(entity);
 			if (mobScanVulnerability == null || !entity.hasEffect(MobEffects.GLOWING)) {
 				clearMobScanVulnerability(entity);
@@ -953,7 +953,7 @@ public final class PetAbilitiesManager {
 	}
 
 	private static Float readFloatTag(Entity entity, String prefix) {
-		for (String tag : entity.entityTags()) {
+		for (String tag : entity.getTags()) {
 			if (!tag.startsWith(prefix)) {
 				continue;
 			}
@@ -968,7 +968,7 @@ public final class PetAbilitiesManager {
 	}
 
 	private static Long readLongTag(Entity entity, String prefix) {
-		for (String tag : entity.entityTags()) {
+		for (String tag : entity.getTags()) {
 			if (!tag.startsWith(prefix)) {
 				continue;
 			}
@@ -982,7 +982,7 @@ public final class PetAbilitiesManager {
 	}
 
 	private static void removeTagsWithPrefix(Entity entity, String prefix) {
-		for (String tag : new ArrayList<>(entity.entityTags())) {
+		for (String tag : new ArrayList<>(entity.getTags())) {
 			if (tag.startsWith(prefix)) {
 				entity.removeTag(tag);
 			}
@@ -1203,9 +1203,9 @@ public final class PetAbilitiesManager {
 		ServerEntityEvents.ENTITY_UNLOAD.register((entity, world) ->
 			PERSISTENT_TEMPORARY_ENTITIES_BY_ID.remove(entity.getUUID(), entity)
 		);
-		PayloadTypeRegistry.clientboundPlay().register(PetPayloadAPIManager.PetAbilityHudPayload.TYPE, PetPayloadAPIManager.PetAbilityHudPayload.CODEC);
-		PayloadTypeRegistry.clientboundPlay().register(PetPayloadAPIManager.ReflectiveTauntVisualPayload.TYPE, PetPayloadAPIManager.ReflectiveTauntVisualPayload.CODEC);
-		PayloadTypeRegistry.serverboundPlay().register(PetPayloadAPIManager.LeftClickAirPayload.TYPE, PetPayloadAPIManager.LeftClickAirPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(PetPayloadAPIManager.PetAbilityHudPayload.TYPE, PetPayloadAPIManager.PetAbilityHudPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(PetPayloadAPIManager.ReflectiveTauntVisualPayload.TYPE, PetPayloadAPIManager.ReflectiveTauntVisualPayload.CODEC);
+		PayloadTypeRegistry.playC2S().register(PetPayloadAPIManager.LeftClickAirPayload.TYPE, PetPayloadAPIManager.LeftClickAirPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(PetPayloadAPIManager.LeftClickAirPayload.TYPE, (payload, context) -> {
 			ServerPlayer player = context.player();
 			if (!isWebStunned(player)) {
@@ -2036,7 +2036,7 @@ public final class PetAbilitiesManager {
 		// Keep normal entity/projectile collision enabled so arrows can hit the
 		// temporary taunt target and contribute to the reflected damage.
 		golem.noPhysics = false;
-		golem.setPermanentlyInvulnerable(false);
+		golem.setInvulnerable(false);
 		golem.setPersistenceRequired();
 		golem.addTag(REFLECTIVE_TAUNT_SUMMON_TAG);
 		golem.setPlayerCreated(true);
@@ -2258,12 +2258,12 @@ public final class PetAbilitiesManager {
 	}
 
 	private static boolean isWolfpackSummon(Entity entity) {
-		return entity instanceof Wolf wolf && wolf.entityTags().contains(WOLFPACK_SUMMON_TAG);
+		return entity instanceof Wolf wolf && wolf.getTags().contains(WOLFPACK_SUMMON_TAG);
 	}
 
 	private static boolean isPersistentTemporaryEntity(Entity entity) {
 		return isWolfpackSummon(entity)
-			|| entity instanceof IronGolem golem && golem.entityTags().contains(REFLECTIVE_TAUNT_SUMMON_TAG);
+			|| entity instanceof IronGolem golem && golem.getTags().contains(REFLECTIVE_TAUNT_SUMMON_TAG);
 	}
 
 	private static void trackPersistentTemporaryEntity(Entity entity) {
@@ -2296,7 +2296,7 @@ public final class PetAbilitiesManager {
 
 	private static boolean isLegacyReflectiveTauntGolem(IronGolem golem) {
 		return golem != null
-			&& !golem.entityTags().contains(REFLECTIVE_TAUNT_SUMMON_TAG)
+			&& !golem.getTags().contains(REFLECTIVE_TAUNT_SUMMON_TAG)
 			&& golem.isPlayerCreated()
 			&& golem.isNoAi()
 			&& golem.isNoGravity();
@@ -2306,7 +2306,7 @@ public final class PetAbilitiesManager {
 		if (entity == null || prefix == null) {
 			return null;
 		}
-		for (String tag : entity.entityTags()) {
+		for (String tag : entity.getTags()) {
 			if (tag != null && tag.startsWith(prefix)) {
 				return tag.substring(prefix.length()).trim();
 			}
@@ -4983,7 +4983,7 @@ public final class PetAbilitiesManager {
 			if (entity == null) {
 				return;
 			}
-			entity.setInvulnerableTime(0);
+			entity.invulnerableTime = 0;
 			entity.hurtTime = 0;
 		}
 

@@ -197,7 +197,7 @@ public class Hag extends Witch implements Merchant {
 		if (this.level() instanceof ServerLevel serverLevel) {
 			absoluteDayTime = TimeAPIManager.getCurrentAbsoluteDayTime(serverLevel);
 		} else {
-			absoluteDayTime = this.level().getOverworldClockTime();
+			absoluteDayTime = this.level().getDayTime();
 		}
 		long day = Math.max(0L, TimeAPIManager.getDay(absoluteDayTime));
 		return Math.floorDiv(day, TRADE_REFRESH_DAYS);

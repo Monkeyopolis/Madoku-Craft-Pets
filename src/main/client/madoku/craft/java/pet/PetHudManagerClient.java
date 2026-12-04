@@ -1,12 +1,12 @@
 package madoku.craft.java.pet;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import madoku.craft.java.pet.PetComponentsAPIManager.PetHolder;
 import madoku.craft.java.pet.PetComponentsAPIManager.PetInventory;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
@@ -88,10 +88,10 @@ public final class PetHudManagerClient {
 		}
 	}
 
-	private static void render(GuiGraphicsExtractor context, DeltaTracker tickCounter) {
+	private static void render(GuiGraphics context, DeltaTracker tickCounter) {
 		Minecraft client = Minecraft.getInstance();
 		LocalPlayer player = client.player;
-		if (player == null || client.level == null || client.gui.hud.isHidden() || player.isSpectator() || !PetConfigAPIManager.isEnabled()) return;
+		if (player == null || client.level == null || client.options.hideGui ? true : false || player.isSpectator() || !PetConfigAPIManager.isEnabled()) return;
 		if (!(player instanceof PetHolder holder)) return;
 		PetInventory inventory = holder.madokuCraft$getPetInventory();
 		if (inventory == null) return;
@@ -163,11 +163,11 @@ public final class PetHudManagerClient {
 			|| PetAPIManager.PET_ABILITY_MOB_SCAN.equals(abilityType);
 	}
 
-	private static void renderScaledTexture(GuiGraphicsExtractor context, Identifier texture, int x, int y) {
+	private static void renderScaledTexture(GuiGraphics context, Identifier texture, int x, int y) {
 		renderScaledTexture(context, texture, x, y, ABILITY_CARD_SIZE);
 	}
 
-	private static void renderScaledTexture(GuiGraphicsExtractor context, Identifier texture, int x, int y, int size) {
+	private static void renderScaledTexture(GuiGraphics context, Identifier texture, int x, int y, int size) {
 		context.pose().pushMatrix();
 		context.pose().translate(x, y);
 		context.pose().scale(size / (float) ABILITY_SLOT_TEXTURE_SIZE, size / (float) ABILITY_SLOT_TEXTURE_SIZE);
@@ -175,7 +175,7 @@ public final class PetHudManagerClient {
 		context.pose().popMatrix();
 	}
 
-	private static void renderCooldown(GuiGraphicsExtractor context, Minecraft client, int slot, int cooldownIndex, long totalCooldownTicks, int cardX, int cardY) {
+	private static void renderCooldown(GuiGraphics context, Minecraft client, int slot, int cooldownIndex, long totalCooldownTicks, int cardX, int cardY) {
 		if (slot < 0 || slot >= PetAPIManager.SLOT_COUNT || cooldownIndex < 0 || cooldownIndex >= PetAPIManager.MAX_ABILITY_COOLDOWNS_PER_PET) return;
 		long remainingTicks = Math.max(0L, abilityCooldownEndTicks[slot][cooldownIndex] - client.level.getGameTime());
 		if (remainingTicks <= 0L) return;
@@ -187,7 +187,7 @@ public final class PetHudManagerClient {
 		renderCooldownNumber(context, client, cardX, cardY, remainingTicks);
 	}
 
-	private static void renderCooldownNumber(GuiGraphicsExtractor context, Minecraft client, int cardX, int cardY, long remainingTicks) {
+	private static void renderCooldownNumber(GuiGraphics context, Minecraft client, int cardX, int cardY, long remainingTicks) {
 		String cooldownText = Integer.toString(Math.max(1, Mth.ceil(remainingTicks / 20.0F)));
 		int textWidth = client.font.width(cooldownText);
 		float textScale = ABILITY_COOLDOWN_TEXT_SCALE;
@@ -195,7 +195,7 @@ public final class PetHudManagerClient {
 		int textY = Math.round(cardY + ((ABILITY_ICON_SIZE - (client.font.lineHeight * textScale)) / 2.0F));
 		context.pose().pushMatrix();
 		context.pose().scale(textScale, textScale);
-		context.text(client.font, cooldownText, Math.round(textX / textScale), Math.round(textY / textScale), ABILITY_COOLDOWN_TEXT_COLOR, true);
+		context.drawString(client.font, cooldownText, Math.round(textX / textScale), Math.round(textY / textScale), ABILITY_COOLDOWN_TEXT_COLOR, true);
 		context.pose().popMatrix();
 	}
 
@@ -232,7 +232,7 @@ public final class PetHudManagerClient {
 		return value == null ? "" : value.trim().toLowerCase().replace('-', '_');
 	}
 
-	private static int[] computeAbilityColumnXs(GuiGraphicsExtractor context, LocalPlayer player, int columnCount) {
+	private static int[] computeAbilityColumnXs(GuiGraphics context, LocalPlayer player, int columnCount) {
 		int[] xs = new int[columnCount];
 		int centerX = context.guiWidth() / 2;
 		boolean offhandOnLeft = player.getMainArm() == HumanoidArm.RIGHT;

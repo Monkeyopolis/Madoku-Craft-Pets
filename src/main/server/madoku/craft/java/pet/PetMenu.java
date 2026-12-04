@@ -5,7 +5,6 @@ import madoku.craft.java.pet.PetComponentsAPIManager.PetHolder;
 import madoku.craft.java.pet.PetComponentsAPIManager.PetInventory;
 import madoku.craft.java.pet.PetComponentsAPIManager.PetSlot;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -136,7 +135,7 @@ public final class PetMenu extends AbstractContainerMenu {
 		for (int index = 0; index < upgradeInventory.getContainerSize(); index++) {
 			ItemStack stack = upgradeInventory.getItem(index);
 			if (stack.isEmpty()) continue;
-			player.getInventory().placeItemBackInInventory(stack.copy(), Prediction.SERVER_ONLY);
+			player.getInventory().placeItemBackInInventory(stack.copy());
 			upgradeInventory.setItem(index, ItemStack.EMPTY);
 		}
 	}

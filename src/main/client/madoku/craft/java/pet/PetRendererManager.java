@@ -4,18 +4,18 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.model.animal.bee.AdultBeeModel;
-import net.minecraft.client.model.animal.chicken.AdultChickenModel;
+import net.minecraft.client.model.animal.bee.BeeModel;
+import net.minecraft.client.model.animal.chicken.ChickenModel;
 import net.minecraft.client.model.animal.cow.CowModel;
 import net.minecraft.client.model.animal.equine.DonkeyModel;
 import net.minecraft.client.model.animal.goat.GoatModel;
 import net.minecraft.client.model.animal.golem.IronGolemModel;
-import net.minecraft.client.model.animal.feline.AdultOcelotModel;
+import net.minecraft.client.model.animal.feline.OcelotModel;
 import net.minecraft.client.model.animal.pig.PigModel;
-import net.minecraft.client.model.animal.rabbit.AdultRabbitModel;
+import net.minecraft.client.model.animal.rabbit.RabbitModel;
 import net.minecraft.client.model.animal.sheep.SheepModel;
 import net.minecraft.client.model.animal.sheep.SheepFurModel;
-import net.minecraft.client.model.animal.wolf.AdultWolfModel;
+import net.minecraft.client.model.animal.wolf.WolfModel;
 import net.minecraft.client.model.ambient.BatModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.monster.creeper.CreeperModel;
@@ -41,7 +41,8 @@ import net.minecraft.client.renderer.entity.state.SheepRenderState;
 import net.minecraft.client.renderer.entity.state.SkeletonRenderState;
 import net.minecraft.client.renderer.entity.state.ZombieRenderState;
 import net.minecraft.client.renderer.entity.state.WolfRenderState;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -86,16 +87,16 @@ public final class PetRendererManager {
 			this.shadowRadius = 0.35F;
 			this.profiles = Map.ofEntries(
 				Map.entry("minecraft:bat", new BatProfile(new BatModel(context.bakeLayer(ModelLayers.BAT)), BAT_TEXTURE)),
-				Map.entry("minecraft:bee", new BeeProfile(new AdultBeeModel(context.bakeLayer(ModelLayers.BEE)), BEE_TEXTURE)),
-				Map.entry("minecraft:chicken", new ChickenProfile(new AdultChickenModel(context.bakeLayer(ModelLayers.CHICKEN)), CHICKEN_TEXTURE)),
+				Map.entry("minecraft:bee", new BeeProfile(new BeeModel(context.bakeLayer(ModelLayers.BEE)), BEE_TEXTURE)),
+				Map.entry("minecraft:chicken", new ChickenProfile(new ChickenModel(context.bakeLayer(ModelLayers.CHICKEN)), CHICKEN_TEXTURE)),
 				Map.entry("minecraft:cow", new LivingProfile(new CowModel(context.bakeLayer(ModelLayers.COW)), COW_TEXTURE)),
 				Map.entry("minecraft:creeper", new CreeperProfile(new CreeperModel(context.bakeLayer(ModelLayers.CREEPER)), CREEPER_TEXTURE)),
 				Map.entry("minecraft:donkey", new DonkeyProfile(new DonkeyModel(context.bakeLayer(ModelLayers.DONKEY)), DONKEY_TEXTURE)),
 				Map.entry("minecraft:goat", new GoatProfile(new GoatModel(context.bakeLayer(ModelLayers.GOAT)), GOAT_TEXTURE)),
 				Map.entry("minecraft:iron-golem", new IronGolemProfile(new IronGolemModel(context.bakeLayer(ModelLayers.IRON_GOLEM)), IRON_GOLEM_TEXTURE)),
-				Map.entry("minecraft:ocelot", new OcelotProfile(new AdultOcelotModel(context.bakeLayer(ModelLayers.OCELOT)), OCELOT_TEXTURE)),
+				Map.entry("minecraft:ocelot", new OcelotProfile(new OcelotModel(context.bakeLayer(ModelLayers.OCELOT)), OCELOT_TEXTURE)),
 				Map.entry("minecraft:pig", new LivingProfile(new PigModel(context.bakeLayer(ModelLayers.PIG)), PIG_TEXTURE)),
-				Map.entry("minecraft:rabbit", new RabbitProfile(new AdultRabbitModel(context.bakeLayer(ModelLayers.RABBIT)), RABBIT_TEXTURE)),
+				Map.entry("minecraft:rabbit", new RabbitProfile(new RabbitModel(context.bakeLayer(ModelLayers.RABBIT)), RABBIT_TEXTURE)),
 				Map.entry("minecraft:sheep", new SheepProfile(
 					new SheepModel(context.bakeLayer(ModelLayers.SHEEP)),
 					new SheepFurModel(context.bakeLayer(ModelLayers.SHEEP_WOOL)),
@@ -105,7 +106,7 @@ public final class PetRendererManager {
 				Map.entry("minecraft:skeleton", new SkeletonProfile(new SkeletonModel<>(context.bakeLayer(ModelLayers.SKELETON)), SKELETON_TEXTURE)),
 				Map.entry("minecraft:spider", new LivingProfile(new SpiderModel(context.bakeLayer(ModelLayers.SPIDER)), SPIDER_TEXTURE)),
 				Map.entry("minecraft:zombie", new ZombieProfile(new ZombieModel<>(context.bakeLayer(ModelLayers.ZOMBIE)), ZOMBIE_TEXTURE)),
-				Map.entry("minecraft:wolf", new WolfProfile(new AdultWolfModel(context.bakeLayer(ModelLayers.WOLF)), WOLF_TEXTURE))
+				Map.entry("minecraft:wolf", new WolfProfile(new WolfModel(context.bakeLayer(ModelLayers.WOLF)), WOLF_TEXTURE))
 			);
 		}
 
@@ -143,7 +144,7 @@ public final class PetRendererManager {
 
 			poseStack.pushPose();
 			poseStack.scale(state.scale, state.scale, state.scale);
-			poseStack.rotateDegrees(Axis.YP, 180.0F - state.bodyRot);
+			poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - state.bodyRot));
 			poseStack.scale(-1.0F, -1.0F, 1.0F);
 			poseStack.translate(0.0F, -1.501F, 0.0F);
 			profile.render(state, poseStack, collector);
@@ -176,7 +177,7 @@ public final class PetRendererManager {
 		@Override
 		public void render(PetRenderState source, PoseStack poseStack, SubmitNodeCollector collector) {
 			model.setupAnim(source);
-			collector.submitModel(model, source, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, source, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
@@ -195,15 +196,15 @@ public final class PetRendererManager {
 			state.isResting = false;
 			state.flyAnimationState.start(0);
 			model.setupAnim(state);
-			collector.submitModel(model, state, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, state, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
 	private static final class BeeProfile implements PetModelProfile {
-		private final AdultBeeModel model;
+		private final BeeModel model;
 		private final Identifier texture;
 
-		private BeeProfile(AdultBeeModel model, Identifier texture) {
+		private BeeProfile(BeeModel model, Identifier texture) {
 			this.model = model;
 			this.texture = texture;
 		}
@@ -216,15 +217,15 @@ public final class PetRendererManager {
 			state.hasNectar = false;
 			state.hasStinger = false;
 			model.setupAnim(state);
-			collector.submitModel(model, state, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, state, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
 	private static final class ChickenProfile implements PetModelProfile {
-		private final AdultChickenModel model;
+		private final ChickenModel model;
 		private final Identifier texture;
 
-		private ChickenProfile(AdultChickenModel model, Identifier texture) {
+		private ChickenProfile(ChickenModel model, Identifier texture) {
 			this.model = model;
 			this.texture = texture;
 		}
@@ -235,7 +236,7 @@ public final class PetRendererManager {
 			state.flap = 0.0F;
 			state.flapSpeed = 0.0F;
 			model.setupAnim(state);
-			collector.submitModel(model, state, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, state, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
@@ -252,7 +253,7 @@ public final class PetRendererManager {
 		public void render(PetRenderState source, PoseStack poseStack, SubmitNodeCollector collector) {
 			EntityRenderState state = source;
 			model.setupAnim(state);
-			collector.submitModel(model, state, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, state, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
@@ -271,7 +272,7 @@ public final class PetRendererManager {
 			state.swelling = 0.0F;
 			state.isPowered = false;
 			model.setupAnim(state);
-			collector.submitModel(model, state, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, state, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
@@ -290,7 +291,7 @@ public final class PetRendererManager {
 			state.hasChest = false;
 			state.isRidden = false;
 			model.setupAnim(state);
-			collector.submitModel(model, state, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, state, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
@@ -310,7 +311,7 @@ public final class PetRendererManager {
 			state.hasRightHorn = true;
 			state.rammingXHeadRot = 0.0F;
 			model.setupAnim(state);
-			collector.submitModel(model, state, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, state, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
@@ -330,15 +331,15 @@ public final class PetRendererManager {
 			state.offerFlowerTick = 0;
 			state.crackiness = Crackiness.Level.NONE;
 			model.setupAnim(state);
-			collector.submitModel(model, state, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, state, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
 	private static final class OcelotProfile implements PetModelProfile {
-		private final AdultOcelotModel model;
+		private final OcelotModel model;
 		private final Identifier texture;
 
-		private OcelotProfile(AdultOcelotModel model, Identifier texture) {
+		private OcelotProfile(OcelotModel model, Identifier texture) {
 			this.model = model;
 			this.texture = texture;
 		}
@@ -353,15 +354,15 @@ public final class PetRendererManager {
 			state.lieDownAmountTail = 0.0F;
 			state.relaxStateOneAmount = 0.0F;
 			model.setupAnim(state);
-			collector.submitModel(model, state, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, state, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
 	private static final class RabbitProfile implements PetModelProfile {
-		private final AdultRabbitModel model;
+		private final RabbitModel model;
 		private final Identifier texture;
 
-		private RabbitProfile(AdultRabbitModel model, Identifier texture) {
+		private RabbitProfile(RabbitModel model, Identifier texture) {
 			this.model = model;
 			this.texture = texture;
 		}
@@ -375,9 +376,9 @@ public final class PetRendererManager {
 			// The neutral pet is not a Rabbit entity, so its Rabbit animation states are
 			// not updated by Rabbit.aiStep(). Drive the vanilla hop cycle from the
 			// movement state carried over from the pet entity instead.
-			state.hopAnimationState.animateWhen(source.walkAnimationSpeed > 0.01F, 0);
+			state.jumpCompletion = source.walkAnimationSpeed > 0.01F ? 0.5F : 0.0F;
 			model.setupAnim(state);
-			collector.submitModel(model, state, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, state, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
@@ -398,9 +399,9 @@ public final class PetRendererManager {
 			state.isSheared = false;
 			state.woolColor = net.minecraft.world.item.DyeColor.WHITE;
 			model.setupAnim(state);
-			collector.submitModel(model, state, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, state, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 			woolModel.setupAnim(state);
-			collector.submitModel(woolModel, state, poseStack, MadokuPetRenderer.texture("textures/entity/sheep/sheep_wool.png"), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(woolModel, state, poseStack, RenderTypes.entityCutoutNoCull(MadokuPetRenderer.texture("textures/entity/sheep/sheep_wool.png")), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
@@ -420,7 +421,7 @@ public final class PetRendererManager {
 			state.isShaking = false;
 			state.isHoldingBow = false;
 			model.setupAnim(state);
-			collector.submitModel(model, state, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, state, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
@@ -439,15 +440,15 @@ public final class PetRendererManager {
 			state.isAggressive = false;
 			state.isConverting = false;
 			model.setupAnim(state);
-			collector.submitModel(model, state, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, state, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
 	private static final class WolfProfile implements PetModelProfile {
-		private final AdultWolfModel model;
+		private final WolfModel model;
 		private final Identifier texture;
 
-		private WolfProfile(AdultWolfModel model, Identifier texture) {
+		private WolfProfile(WolfModel model, Identifier texture) {
 			this.model = model;
 			this.texture = texture;
 		}
@@ -456,7 +457,7 @@ public final class PetRendererManager {
 		public void render(PetRenderState source, PoseStack poseStack, SubmitNodeCollector collector) {
 			WolfRenderState state = copyLiving(source, new WolfRenderState());
 			model.setupAnim(state);
-			collector.submitModel(model, state, poseStack, texture, source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor);
+			collector.submitModel(model, state, poseStack, RenderTypes.entityCutoutNoCull(texture), source.lightCoords, OverlayTexture.NO_OVERLAY, source.outlineColor, null);
 		}
 	}
 
@@ -477,7 +478,6 @@ public final class PetRendererManager {
 		target.outlineColor = source.outlineColor;
 		target.passengerOffset = source.passengerOffset;
 		target.nameTag = source.nameTag;
-		target.scoreText = source.scoreText;
 		target.nameTagAttachment = source.nameTagAttachment;
 		target.shadowRadius = source.shadowRadius;
 		target.bodyRot = source.bodyRot;

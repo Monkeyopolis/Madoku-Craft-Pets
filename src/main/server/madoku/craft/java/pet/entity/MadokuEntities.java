@@ -6,7 +6,7 @@ import madoku.craft.java.core.data.DataSaveParticipantAPIManager;
 import madoku.craft.java.core.json.JSONFormatAPIManager;
 import madoku.craft.java.core.json.JSONAPIManager;
 import madoku.craft.java.core.time.TimeAPIManager;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.BlockPos;
@@ -84,7 +84,7 @@ public final class MadokuEntities {
 	public static void initialize() {
 		DataSaveParticipantAPIManager.register(DATA_SAVE_PARTICIPANT);
 		FabricDefaultAttributeRegistry.register(HAG, Witch.createAttributes());
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output ->
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(output ->
 			output.accept(HAG_SPAWN_EGG)
 		);
 		ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> {
@@ -197,7 +197,7 @@ public final class MadokuEntities {
 			hag.setCustomName(witch.getCustomName());
 			hag.setCustomNameVisible(witch.isCustomNameVisible());
 		}
-		hag.setPermanentlyInvulnerable(witch.isInvulnerable());
+		hag.setInvulnerable(witch.isInvulnerable());
 		hag.setSilent(witch.isSilent());
 		hag.setNoAi(witch.isNoAi());
 		if (witch.isPersistenceRequired()) {
@@ -301,7 +301,7 @@ public final class MadokuEntities {
 		}
 		hag.addTag(WANDERING_HAG_TAG);
 		String existingDespawnTag = null;
-		for (String tag : hag.entityTags()) {
+		for (String tag : hag.getTags()) {
 			if (tag != null && tag.startsWith(WANDERING_HAG_DESPAWN_TIME_PREFIX)) {
 				existingDespawnTag = tag;
 				break;
@@ -314,7 +314,7 @@ public final class MadokuEntities {
 	}
 
 	static boolean isWanderingHag(Hag hag) {
-		return hag != null && hag.entityTags().contains(WANDERING_HAG_TAG);
+		return hag != null && hag.getTags().contains(WANDERING_HAG_TAG);
 	}
 
 	static boolean shouldDespawnWanderingHag(Hag hag, ServerLevel level) {
@@ -326,7 +326,7 @@ public final class MadokuEntities {
 		if (hag == null) {
 			return null;
 		}
-		for (String tag : hag.entityTags()) {
+		for (String tag : hag.getTags()) {
 			if (tag == null || !tag.startsWith(WANDERING_HAG_DESPAWN_TIME_PREFIX)) {
 				continue;
 			}
@@ -348,7 +348,7 @@ public final class MadokuEntities {
 		if (TimeAPIManager.isEnabled()) {
 			return Math.max(0L, TimeAPIManager.getDay(TimeAPIManager.getCurrentAbsoluteDayTime(level)));
 		}
-		return Math.max(0L, Math.floorDiv(level.getOverworldClockTime(), 24000L));
+		return Math.max(0L, Math.floorDiv(level.getDayTime(), 24000L));
 	}
 
 	private static long currentAbsoluteDayTime(ServerLevel level) {
@@ -358,7 +358,7 @@ public final class MadokuEntities {
 		if (TimeAPIManager.isEnabled()) {
 			return Math.max(0L, TimeAPIManager.getCurrentAbsoluteDayTime(level));
 		}
-		return Math.max(0L, level.getOverworldClockTime());
+		return Math.max(0L, level.getDayTime());
 	}
 
 	private static long randomSpawnIntervalDays(MinecraftServer server) {

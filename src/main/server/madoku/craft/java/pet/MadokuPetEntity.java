@@ -25,7 +25,7 @@ public final class MadokuPetEntity extends PathfinderMob {
 
 	MadokuPetEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
 		super(entityType, level);
-		setPermanentlyInvulnerable(true);
+		setInvulnerable(true);
 		setPersistenceRequired();
 		setCanPickUpLoot(false);
 	}
@@ -80,7 +80,7 @@ public final class MadokuPetEntity extends PathfinderMob {
 
 	public void setPetId(String petId) {
 		entityData.set(PET_ID, PetConfigManager.normalizePetId(petId));
-		setPermanentlyInvulnerable(true);
+		setInvulnerable(true);
 		refreshNavigation();
 	}
 
@@ -95,14 +95,14 @@ public final class MadokuPetEntity extends PathfinderMob {
 
 		navigation.stop();
 		if (shouldUseFlyingNavigation) {
-			moveControl = new FlyingMoveControl<>(this, 20, true);
+			moveControl = new FlyingMoveControl(this, 20, true);
 			FlyingPathNavigation flyingNavigation = new FlyingPathNavigation(this, level());
 			flyingNavigation.setCanOpenDoors(false);
 			flyingNavigation.setCanFloat(false);
 			flyingNavigation.setRequiredPathLength(48.0F);
 			navigation = flyingNavigation;
 		} else {
-			moveControl = new MoveControl<>(this);
+			moveControl = new MoveControl(this);
 			navigation = super.createNavigation(level());
 		}
 	}
