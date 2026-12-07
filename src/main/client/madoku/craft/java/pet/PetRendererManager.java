@@ -62,19 +62,19 @@ public final class PetRendererManager {
 	}
 
 	private static final class MadokuPetRenderer extends EntityRenderer<MadokuPetEntity, PetRenderState> {
-		private static final Identifier BAT_TEXTURE = texture("textures/entity/bat/bat.png");
+		private static final Identifier BAT_TEXTURE = texture("textures/entity/bat.png");
 		private static final Identifier BEE_TEXTURE = texture("textures/entity/bee/bee.png");
-		private static final Identifier CHICKEN_TEXTURE = texture("textures/entity/chicken/chicken_temperate.png");
-		private static final Identifier COW_TEXTURE = texture("textures/entity/cow/cow_temperate.png");
+		private static final Identifier CHICKEN_TEXTURE = texture("textures/entity/chicken/temperate_chicken.png");
+		private static final Identifier COW_TEXTURE = texture("textures/entity/cow/temperate_cow.png");
 		private static final Identifier CREEPER_TEXTURE = texture("textures/entity/creeper/creeper.png");
 		private static final Identifier DONKEY_TEXTURE = texture("textures/entity/horse/donkey.png");
 		private static final Identifier GOAT_TEXTURE = texture("textures/entity/goat/goat.png");
 		private static final Identifier IRON_GOLEM_TEXTURE = texture("textures/entity/iron_golem/iron_golem.png");
 		private static final Identifier OCELOT_TEXTURE = texture("textures/entity/cat/ocelot.png");
-		private static final Identifier PIG_TEXTURE = texture("textures/entity/pig/pig_temperate.png");
-		private static final Identifier RABBIT_TEXTURE = texture("textures/entity/rabbit/rabbit_brown.png");
+		private static final Identifier PIG_TEXTURE = texture("textures/entity/pig/temperate_pig.png");
+		private static final Identifier RABBIT_TEXTURE = texture("textures/entity/rabbit/brown.png");
 		private static final Identifier SHEEP_TEXTURE = texture("textures/entity/sheep/sheep.png");
-		private static final Identifier SILVERFISH_TEXTURE = texture("textures/entity/silverfish/silverfish.png");
+		private static final Identifier SILVERFISH_TEXTURE = texture("textures/entity/silverfish.png");
 		private static final Identifier SKELETON_TEXTURE = texture("textures/entity/skeleton/skeleton.png");
 		private static final Identifier SPIDER_TEXTURE = texture("textures/entity/spider/spider.png");
 		private static final Identifier ZOMBIE_TEXTURE = texture("textures/entity/zombie/zombie.png");

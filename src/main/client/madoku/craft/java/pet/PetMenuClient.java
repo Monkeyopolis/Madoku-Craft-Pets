@@ -23,7 +23,9 @@ public final class PetMenuClient {
 			texture("madoku-menu/main-menu/pets-button-highlighted.png"),
 			50,
 			client -> {
-				if (client != null && client.player != null) ClientPlayNetworking.send(new OpenPetMenuPayload());
+				if (client != null && client.player != null) {
+					ClientPlayNetworking.send(new OpenPetMenuPayload());
+				}
 			}
 		));
 		initialized = true;

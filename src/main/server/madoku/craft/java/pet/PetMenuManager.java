@@ -30,12 +30,14 @@ public final class PetMenuManager {
 		PayloadTypeRegistry.playS2C().register(PetInventoryPayload.TYPE, PetInventoryPayload.CODEC);
 		PayloadTypeRegistry.playC2S().register(OpenPetMenuPayload.TYPE, OpenPetMenuPayload.CODEC);
 		PayloadTypeRegistry.playC2S().register(UpgradePetPayload.TYPE, UpgradePetPayload.CODEC);
-		ServerPlayNetworking.registerGlobalReceiver(OpenPetMenuPayload.TYPE, (payload, context) ->
-			context.player().openMenu(new SimpleMenuProvider(
-				(containerId, inventory, player) -> new PetMenu(containerId, inventory),
-				Component.translatable("menu.madoku-craft.pets.title")
-			))
-		);
+		ServerPlayNetworking.registerGlobalReceiver(OpenPetMenuPayload.TYPE, (payload, context) -> {
+			context.server().execute(() -> {
+				context.player().openMenu(new SimpleMenuProvider(
+					(containerId, inventory, player) -> new PetMenu(containerId, inventory),
+					Component.translatable("menu.madoku-craft.pets.title")
+				));
+			});
+		});
 		ServerPlayNetworking.registerGlobalReceiver(UpgradePetPayload.TYPE, (payload, context) -> {
 			if (context.player().containerMenu instanceof PetMenu petMenu) petMenu.upgrade(context.player());
 		});
