@@ -1,20 +1,28 @@
 {
-	"required": true,
-	"package": "madoku.craft.mixin",
-	"compatibilityLevel": "JAVA_21",
-	"mixins": [
-		"BatPetBehaviorMixin",
-		"BatTargetAccessor",
-		"EntityPetBehaviorMixin",
-		"InventoryMenuPlayerEntitiesSlotsMixin",
-		"ItemCostEggVariantsMixin",
-		"LivingEntityPetAbilityDamageMixin",
-		"LivingEntityPetBehaviorMixin",
-		"MobPetSoundMixin",
-		"PlayerEntitiesInventoryMixin",
-		"ServerGamePacketListenerCreativePetSlotMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	}
+  "required": true,
+  "package": "madoku.craft.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "pet.EndermanPetBehaviorMixin",
+    "pet.EntityPetBehaviorMixin",
+    "pet.ItemCostEggVariantsMixin",
+    "pet.LivingEntityPetBehaviorMixin",
+    "pet.LivingEntityPetDamageMixin",
+    "pet.MobPetBehaviorMixin",
+    "pet.MobWebStunMixin",
+    "pet.PetInventoryMixin",
+	"pet.PetContainerStackLimitMixin",
+	"pet.PetInventoryStackLimitMixin",
+	"pet.PetSlotStackLimitMixin",
+    "pet.PetItemTooltipMixin",
+    "pet.PlayerPetMovementSpeedMixin",
+    "pet.ServerEntityPetUpdateIntervalMixin",
+    "pet.ServerGamePacketListenerPetLeftClickMixin",
+    "pet.ServerPlayerTeleportPetMixin"
+  ],
+  "client": [
+    "pet.MerchantScreenAccessor",
+    "pet.PetLeftClickInputMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
 }

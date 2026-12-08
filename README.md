@@ -1,30 +1,32 @@
-## Madoku Craft: Pets
+## Overview:
 
-Madoku Craft: Pets is a configurable Pet system.
-This system allows you to Equip spawn eggs into the player Inventory.
-You can customize most of these features in the CONFIG files.
+Madoku Craft: Pets allows you to equip pet items to spawn a tiny pet.
+These tiny pets that follow you around and have their own abilities that can help you.
 
 ## Dependencies:
 
 - Fabric API
-- Madoku Craft API
+- Madoku Craft: Core
 
-## Implementation:
+## Features:
 
-Pets:
+**Pets:**
 
-- Equipping an spawn egg allows you to have a Pet.
-- Each Pet has an Ability that helps you.
-- These Pets follow you around and teleport with you.
+- Equipping a pet item into the dedicated pet menu allows you to have a mini entity pet.
+- Each pet has an ability that helps you.
+- These pets follow you around and teleport with you.
+- Press tab to open up the main menu.
 
-Hag:
+**Hag:**
 
-- A Hag is a new Entity that spawns in Witch Huts.
-- Hags also spawn near the player, similar to Wandering Traders.
-- You can buy spawn eggs from Hags.
-- Hags are passive mobs unless attacked.
+- A Hag is a new entity mob that spawns in witch huts.
+- They can spawn near a player, similar to wandering traders.
+- Hags are neutral mobs unless they're attacked.
 
-Inventory:
+**Pet Items:**
 
-- The player's inventory was modified to accept spawn eggs in a designated area.
-- The UI was adjusted to fit the new slots.
+- These items can be bought through the Hag.
+- Pet items can also be dropped from their designated mob.
+- Certain loot chests can also contain pet items.
+- These pet items can be leveled up through the smithing table.
+- To level up a pet item, it requires a duplicate pet item, experience bottles and essence.
