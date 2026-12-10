@@ -1,14 +1,14 @@
 package madoku.craft.java.pet;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import net.minecraft.client.gui.GuiPipeline;
+
+
 import madoku.craft.java.pet.PetComponentsAPIManager.PetHolder;
 import madoku.craft.java.pet.PetComponentsAPIManager.PetInventory;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
@@ -42,7 +42,7 @@ public final class PetHudManagerClient {
 	private static final Identifier ABILITY_JUMP_EFFICIENCY_TEXTURE = Identifier.fromNamespaceAndPath(MOD_ID, "textures/gui/icons/jump-efficiency.png");
 	private static final Identifier ABILITY_STORAGE_EFFICIENCY_TEXTURE = Identifier.fromNamespaceAndPath(MOD_ID, "textures/gui/icons/storage-efficiency.png");
 	private static final Identifier ABILITY_MINING_EFFICIENCY_TEXTURE = Identifier.fromNamespaceAndPath(MOD_ID, "textures/gui/icons/mining-efficiency.png");
-	private static final RenderPipeline ABILITY_SLOT_PIPELINE = RenderPipelines.GUI_TEXTURED;
+	private static final GuiPipeline ABILITY_SLOT_PIPELINE = GuiPipeline.TEXTURED;
 	private static final int ABILITY_SLOT_TEXTURE_SIZE = 16;
 	private static final int HOTBAR_HALF_WIDTH = 91;
 	private static final int OFFHAND_SLOT_WIDTH = 29;
@@ -88,7 +88,7 @@ public final class PetHudManagerClient {
 		}
 	}
 
-	private static void render(GuiGraphicsExtractor context, DeltaTracker tickCounter) {
+	private static void render(GuiGraphicsExtractor context) {
 		Minecraft client = Minecraft.getInstance();
 		LocalPlayer player = client.player;
 		if (player == null || client.level == null || client.gui.hud.isHidden() || player.isSpectator() || !PetConfigAPIManager.isEnabled()) return;
@@ -183,7 +183,7 @@ public final class PetHudManagerClient {
 		float cooldownPercent = Math.min(1.0F, remainingTicks / (float) totalCooldownTicks);
 		int overlayTop = cardY + Mth.floor(ABILITY_ICON_SIZE * (1.0F - cooldownPercent));
 		int overlayBottom = overlayTop + Mth.ceil(ABILITY_ICON_SIZE * cooldownPercent);
-		context.fill(RenderPipelines.GUI, cardX, overlayTop, cardX + ABILITY_ICON_SIZE, overlayBottom, ABILITY_COOLDOWN_OVERLAY_COLOR);
+		context.fill(GuiPipeline.DEFAULT, cardX, overlayTop, cardX + ABILITY_ICON_SIZE, overlayBottom, ABILITY_COOLDOWN_OVERLAY_COLOR);
 		renderCooldownNumber(context, client, cardX, cardY, remainingTicks);
 	}
 

@@ -42,17 +42,17 @@ public final class PetMenu extends AbstractContainerMenu {
 				PetEntitiesAPIManager.SLOT_YS[petSlot]
 			));
 		}
-		this.addSlot(new PetSlot(upgradeInventory, 0, 95, 26));
+		this.addSlot(new PetSlot(upgradeInventory, 0, 95, 26, Slot.Section.INPUT));
 		this.addSlot(displayOnlySlot(1, 69, 74));
 		this.addSlot(displayOnlySlot(2, 95, 74));
 		this.addSlot(displayOnlySlot(3, 121, 74));
 
 		for (int inventoryIndex = 9; inventoryIndex < 36; inventoryIndex++) {
 			int slot = inventoryIndex - 9;
-			this.addSlot(new Slot(playerInventory, inventoryIndex, 8 + slot % 9 * 18, 134 + slot / 9 * 18));
+			this.addSlot(new Slot(playerInventory, inventoryIndex, 8 + slot % 9 * 18, 134 + slot / 9 * 18, Slot.Section.INVENTORY));
 		}
 		for (int hotbarIndex = 0; hotbarIndex < 9; hotbarIndex++) {
-			this.addSlot(new Slot(playerInventory, hotbarIndex, 8 + hotbarIndex * 18, 192));
+			this.addSlot(new Slot(playerInventory, hotbarIndex, 8 + hotbarIndex * 18, 192, Slot.Section.HOTBAR));
 		}
 	}
 
@@ -175,7 +175,7 @@ public final class PetMenu extends AbstractContainerMenu {
 	}
 
 	private Slot displayOnlySlot(int inventoryIndex, int x, int y) {
-		return new Slot(upgradeInventory, inventoryIndex, x, y) {
+		return new Slot(upgradeInventory, inventoryIndex, x, y, Slot.Section.RESULT) {
 			@Override public boolean mayPlace(ItemStack stack) { return false; }
 			@Override public boolean mayPickup(Player player) { return false; }
 		};

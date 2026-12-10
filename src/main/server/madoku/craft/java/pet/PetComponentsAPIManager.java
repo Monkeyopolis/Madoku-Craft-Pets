@@ -58,7 +58,12 @@ public final class PetComponentsAPIManager {
 	}
 
 	public static final class PetSlot extends Slot {
-		public PetSlot(Container container, int slot, int x, int y) { super(container, slot, x, y); }
+		public PetSlot(Container container, int slot, int x, int y) {
+			this(container, slot, x, y, Slot.Section.CONTAINER);
+		}
+		public PetSlot(Container container, int slot, int x, int y, Slot.Section section) {
+			super(container, slot, x, y, section);
+		}
 		@Override public boolean mayPlace(ItemStack stack) { return PetConfigAPIManager.isValidPet(stack); }
 		@Override public int getMaxStackSize() { return 1; }
 	}

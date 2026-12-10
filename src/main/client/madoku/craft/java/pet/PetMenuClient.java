@@ -4,7 +4,10 @@ import madoku.craft.java.core.menu.MenuAPIManager;
 import madoku.craft.java.core.menu.MenuEntry;
 import madoku.craft.java.pet.PetPayloadAPIManager.OpenPetMenuPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 
 /** Registers the Pets route in Core's main menu. */
@@ -15,7 +18,8 @@ public final class PetMenuClient {
 
 	public static void initialize() {
 		if (initialized) return;
-		MenuScreens.register(PetMenuManager.PET_MENU, PetMenuScreen::new);
+		MenuScreens.ScreenConstructor<PetMenu, PetMenuScreen> screenConstructor = PetMenuScreen::new;
+		Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(PetMenuManager.PET_MENU), screenConstructor);
 		MenuAPIManager.registerEntry(new MenuEntry(
 			"pets",
 			"menu.madoku-craft.pets",

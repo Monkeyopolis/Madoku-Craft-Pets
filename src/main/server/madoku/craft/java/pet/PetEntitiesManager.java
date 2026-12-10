@@ -792,7 +792,7 @@ public final class PetEntitiesManager {
 					pet.setDeltaMovement(Vec3.ZERO);
 				} else {
 				double interval = Math.max(1L, activeTickInterval(pet));
-					double speed = Mth.clamp(configuredSpeed * 0.20D * interval, 0.06D * interval, 0.35D * interval);
+					double speed = Math.clamp(configuredSpeed * 0.20D * interval, 0.06D * interval, 0.35D * interval);
 					Vec3 movement = difference.scale(Math.min(speed, distance) / distance);
 					pet.move(MoverType.SELF, movement);
 					pet.setDeltaMovement(Vec3.ZERO);
@@ -910,14 +910,14 @@ public final class PetEntitiesManager {
 					Vec3 candidate = hoverAnchor.add(offset);
 					double minHoverY = owner.getY() + 0.9D;
 					double maxHoverY = owner.getY() + Math.max(1.8D, owner.getBbHeight() + (isBeePet(pet) ? 1.1D : 0.8D));
-					candidate = new Vec3(candidate.x, Mth.clamp(candidate.y, minHoverY, maxHoverY), candidate.z);
+					candidate = new Vec3(candidate.x, Math.clamp(candidate.y, minHoverY, maxHoverY), candidate.z);
 					if (candidate.distanceToSqr(owner.position()) > idleDistanceSqr) {
 						Vec3 clampedOffset = candidate.subtract(owner.position());
 						if (clampedOffset.lengthSqr() <= 1.0E-6D) {
 							return hoverAnchor;
 						}
 						candidate = owner.position().add(clampedOffset.normalize().scale(Math.max(0.75D, idleDistance * 0.55D)));
-						candidate = new Vec3(candidate.x, Mth.clamp(candidate.y, minHoverY, maxHoverY), candidate.z);
+						candidate = new Vec3(candidate.x, Math.clamp(candidate.y, minHoverY, maxHoverY), candidate.z);
 					}
 					return candidate;
 				}

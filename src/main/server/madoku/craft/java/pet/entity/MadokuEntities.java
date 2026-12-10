@@ -73,7 +73,7 @@ public final class MadokuEntities {
 		HAG_SPAWN_EGG_ID,
 		new SpawnEggItem(
 			new Item.Properties()
-				.spawnEgg(HAG)
+				.spawns(HAG)
 				.setId(ResourceKey.create(Registries.ITEM, HAG_SPAWN_EGG_ID))
 		)
 	);
@@ -172,7 +172,7 @@ public final class MadokuEntities {
 			witch.blockPosition(),
 			holder -> holder.unwrapKey().map(ResourceKey::identifier).filter(identifier -> "swamp_hut".equals(identifier.getPath())).isPresent()
 		);
-		return structureStart != null && structureStart != StructureStart.INVALID_START && structureStart.isValid() && !witch.hasActiveRaid();
+		return structureStart != null && !structureStart.getPieces().isEmpty() && !witch.hasActiveRaid();
 	}
 
 	private static void replaceWitchWithHag(ServerLevel level, Witch witch) {

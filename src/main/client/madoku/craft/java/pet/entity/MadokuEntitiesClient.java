@@ -1,13 +1,13 @@
 package madoku.craft.java.pet.entity;
 
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 
 public final class MadokuEntitiesClient {
 	private MadokuEntitiesClient() {
 	}
 
-	@SuppressWarnings("deprecation")
 	public static void initialize() {
-		EntityRendererRegistry.register(MadokuEntities.HAG, HagRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, MadokuEntities.HAG, HagRenderer::new);
 	}
 }

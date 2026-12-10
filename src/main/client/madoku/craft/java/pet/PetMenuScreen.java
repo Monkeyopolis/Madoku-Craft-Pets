@@ -1,5 +1,7 @@
 package madoku.craft.java.pet;
 
+import net.minecraft.client.gui.GuiPipeline;
+
 import madoku.craft.java.core.menu.MenuScreen;
 import madoku.craft.java.core.menu.MenuSoundManager;
 import madoku.craft.java.pet.PetPayloadAPIManager.UpgradePetPayload;
@@ -8,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -53,9 +54,11 @@ public final class PetMenuScreen extends AbstractContainerScreen<PetMenu> {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_TEXTURE, leftPos, topPos, 0.0F, 0.0F, 256, 256, 256, 256);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		graphics.blit(GuiPipeline.TEXTURED, CONTAINER_TEXTURE, leftPos, topPos, 0.0F, 0.0F, 256, 256, 256, 256);
 
 		for (int index = 0; index < PetEntitiesAPIManager.SLOT_COUNT; index++) {
 			int slotIndex = PetMenu.PET_SLOT_START + index;
@@ -72,7 +75,7 @@ public final class PetMenuScreen extends AbstractContainerScreen<PetMenu> {
 			? UPGRADE_LOCKED_TEXTURE
 			: upgradeHovered ? UPGRADE_HIGHLIGHTED_TEXTURE : UPGRADE_TEXTURE;
 		graphics.blit(
-			RenderPipelines.GUI_TEXTURED,
+			GuiPipeline.TEXTURED,
 			upgradeTexture,
 			leftPos + UPGRADE_BUTTON_X,
 			topPos + UPGRADE_BUTTON_Y,
@@ -87,7 +90,7 @@ public final class PetMenuScreen extends AbstractContainerScreen<PetMenu> {
 
 		boolean exitHovered = contains(leftPos + EXIT_X, topPos + EXIT_Y, EXIT_SIZE, EXIT_SIZE, mouseX, mouseY);
 		graphics.blit(
-			RenderPipelines.GUI_TEXTURED,
+			GuiPipeline.TEXTURED,
 			exitHovered ? EXIT_HIGHLIGHTED_TEXTURE : EXIT_TEXTURE,
 			leftPos + EXIT_X,
 			topPos + EXIT_Y,
@@ -103,7 +106,7 @@ public final class PetMenuScreen extends AbstractContainerScreen<PetMenu> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		// The background art supplies the inventory layout; only the custom headings are shown.
 	}
 
@@ -129,7 +132,7 @@ public final class PetMenuScreen extends AbstractContainerScreen<PetMenu> {
 	}
 
 	private void blitSlotIcon(GuiGraphicsExtractor graphics, Identifier texture, int x, int y) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, leftPos + x, topPos + y, 0.0F, 0.0F, 16, 16, 16, 16);
+		graphics.blit(GuiPipeline.TEXTURED, texture, leftPos + x, topPos + y, 0.0F, 0.0F, 16, 16, 16, 16);
 	}
 
 	private void blitPetSlotIcon(GuiGraphicsExtractor graphics, int x, int y) {

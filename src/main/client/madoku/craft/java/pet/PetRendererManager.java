@@ -2,7 +2,7 @@ package madoku.craft.java.pet;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.animal.bee.AdultBeeModel;
 import net.minecraft.client.model.animal.chicken.AdultChickenModel;
@@ -26,6 +26,7 @@ import net.minecraft.client.model.monster.zombie.ZombieModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.state.BatRenderState;
 import net.minecraft.client.renderer.entity.state.BeeRenderState;
 import net.minecraft.client.renderer.entity.state.ChickenRenderState;
@@ -55,9 +56,8 @@ public final class PetRendererManager {
 	private PetRendererManager() {
 	}
 
-	@SuppressWarnings("deprecation")
 	public static void initialize() {
-		EntityRendererRegistry.register(PetEntitiesManager.PET_ENTITY, MadokuPetRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, PetEntitiesManager.PET_ENTITY, MadokuPetRenderer::new);
 	}
 
 	private static final class MadokuPetRenderer extends EntityRenderer<MadokuPetEntity, PetRenderState> {
